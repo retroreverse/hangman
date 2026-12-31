@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE))
 from archive import ARCHIVES, member
 
 SRC, WORK = HERE.parent / 'src', HERE / 'work'
-RESEARCH = Path.home().joinpath('agent/dedos') / 'research'
+RESEARCH = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research'
 KIT, KIT6 = RESEARCH / 'wg200-patches', RESEARCH / 'point-patches-fromtag/work/td/build/drive'
 MOUNTS = {
     'b': KIT / 'toolchain/BC45',        # Borland C++ 4.52: BCC, TLINK 7.00
