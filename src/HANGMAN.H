@@ -24,21 +24,21 @@
 /* a record of DANHANG.DAT */
 struct score {
 #ifdef GCWINNT
-     CHAR userid[UIDSIZ];
-     LONG points;
+     CHAR userid[UIDSIZ]; /* User ID used as the primary score key. */
+     LONG points; /* Cumulative points used for high-score ordering. */
      INT date;                          /* last change, DOS format                              */
-     INT time;
-     LONG wins;
-     LONG losses;
-     CHAR spare[28];
+     INT time; /* Time of the last record update in DOS format. */
+     LONG wins; /* Number of completed games won. */
+     LONG losses; /* Number of completed games lost. */
+     CHAR spare[28]; /* Reserved on-disk bytes. */
 #else
-     char userid[UIDSIZ];
-     long points;
+     char userid[UIDSIZ]; /* User ID used as the primary score key. */
+     long points; /* Cumulative points used for high-score ordering. */
      int date;                          /* last change, DOS format                              */
-     int time;
-     long wins;
-     long losses;
-     char spare[28];
+     int time; /* Time of the last record update in DOS format. */
+     long wins; /* Number of completed games won. */
+     long losses; /* Number of completed games lost. */
+     char spare[28]; /* Reserved on-disk bytes. */
 #endif
 };
 
@@ -46,12 +46,12 @@ struct score {
 struct game {
 #ifdef GCWINNT
      INT level;                         /* SIMPLE to DIFFICULT                                  */
-     CHAR word[WORD_SIZE];
+     CHAR word[WORD_SIZE]; /* Secret word selected for this round. */
      INT misses;                        /* wrong guesses so far                                 */
      CHAR guessed[GUESSED_SIZE];        /* guessed[c] is c once the letter c was tried          */
 #else
      int level;                         /* SIMPLE to DIFFICULT                                  */
-     char word[WORD_SIZE];
+     char word[WORD_SIZE]; /* Secret word selected for this round. */
      int misses;                        /* wrong guesses so far                                 */
      char guessed[GUESSED_SIZE];        /* guessed[c] is c once the letter c was tried          */
 #endif

@@ -28,12 +28,12 @@
 #include "license.h"
 
 #ifdef GCWINNT
-INT registered = 0;
+INT registered = 0; /* Whether the module accepted its registration setting. */
 #else
-int registered = 0;
+int registered = 0; /* Whether the module accepted its registration setting. */
 #endif
 
-struct agent hangman_agent = {
+struct agent hangman_agent = { /* Callbacks for transfer requests from the Windows client. */
      "DANHANG",
      hangman_read,
      hangman_write,
@@ -41,7 +41,7 @@ struct agent hangman_agent = {
      hangman_aborted
 };
 
-struct module hangman_module = {
+struct module hangman_module = { /* Terminal module callbacks registered with the host. */
      "",                                /* the name comes from DANHANG.MDF                      */
      NULL,
      hangman_input,
@@ -61,17 +61,18 @@ char *registration;                     /* REGNO                                
 #endif
 struct score player;                    /* the record being worked on                           */
 #ifdef GCWINNT
-INT hangman_state;
-DFAFILE *scores;
+INT hangman_state; /* Host state number assigned when the module registers. */
+DFAFILE *scores; /* Handle for the persistent high-score records. */
 CHAR *transfer;                         /* answer to the client, TRANSFER_SIZE bytes            */
-HMCVFILE messages;
+HMCVFILE messages; /* Handle for the Hangman message catalog. */
 #else
-int hangman_state;
-BTVFILE *scores;
+int hangman_state; /* Host state number assigned when the module registers. */
+BTVFILE *scores; /* Handle for the persistent high-score records. */
 char *transfer;                         /* answer to the client, TRANSFER_SIZE bytes            */
-FILE *messages;
+FILE *messages; /* Handle for the Hangman message catalog. */
 #endif
 
+/* Register the client agent and terminal module, then open the score file. */
 #ifdef GCWINNT
 VOID EXPORT init__danhang(VOID)
 #else
@@ -101,13 +102,13 @@ void hangman_read(int direction, struct saunam *name)
 #endif
 {
 #ifdef GCWINNT
-     CHAR *request;
-     LONG points;
-     CHAR file[256];
+     CHAR *request; /* Decoded client operation and its arguments. */
+     LONG points; /* Score adjustment reported by the client. */
+     CHAR file[256]; /* Client-requested file name. */
 #else
-     char *request;
-     long points;
-     char file[256];
+     char *request; /* Decoded client operation and its arguments. */
+     long points; /* Score adjustment reported by the client. */
+     char file[256]; /* Client-requested file name. */
 #endif
 
      if (stdchk("")) {
@@ -247,9 +248,9 @@ void hangman_write(struct saunam *name, unsigned length, void *value)
 #endif
 {
 #ifdef GCWINNT
-     CHAR *request;
+     CHAR *request; /* Decoded client operation and its arguments. */
 #else
-     char *request;
+     char *request; /* Decoded client operation and its arguments. */
 #endif
 
 #ifdef GCWINNT
@@ -279,6 +280,7 @@ void hangman_write(struct saunam *name, unsigned length, void *value)
 #endif
 }
 
+/* Reject a deferred write reported by the client agent. */
 #ifdef GCWINNT
 VOID hangman_written(VOID)
 #else
@@ -290,6 +292,7 @@ void hangman_written(void)
      }
 }
 
+/* Accept the agent's abort notification without changing game state. */
 #ifdef GCWINNT
 VOID hangman_aborted(VOID)
 #else
@@ -300,6 +303,7 @@ void hangman_aborted(void)
      }
 }
 
+/* Test whether a file is available for a client read. */
 #ifdef GCWINNT
 INT file_exists(CHAR *path)
 #else
@@ -601,6 +605,7 @@ void pack_top_scores(void)
 #endif
 }
 
+/* Close the score database during host shutdown. */
 #ifdef GCWINNT
 VOID hangman_shutdown(VOID)
 #else
@@ -928,6 +933,7 @@ void guess(char letter)
      }
 }
 
+/* Reveal the word and record the user's loss. */
 #ifdef GCWINNT
 VOID lose_game(VOID)
 #else
@@ -954,6 +960,7 @@ void lose_game(void)
      save_score(&player);
 }
 
+/* Credit the level's points and record the user's win. */
 #ifdef GCWINNT
 VOID win_game(VOID)
 #else
@@ -1003,6 +1010,7 @@ void print_letters(void)
      }
 }
 
+/* Test whether the guessed character occurs in the secret word. */
 #ifdef GCWINNT
 INT in_word(CHAR letter)
 #else
